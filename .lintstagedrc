@@ -1,5 +1,6 @@
 {
-	"*.{js,jsx,ts,tsx,json}": "eslint --fix",
-	"*.{js,jsx,ts,tsx,html,css,json}" : "prettier -w",
-	"*.{css,scss,less,styl}": "stylelint --fix"
+	"*.{js,jsx,ts,tsx,mjs,cjs}": ["oxlint --fix", "oxfmt --no-error-on-unmatched-pattern"],
+	"*.{css,scss,less}": ["stylelint --fix", "oxfmt --no-error-on-unmatched-pattern"],
+	"*.styl": "stylelint --fix",
+	"*.{html,json,md,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
 }

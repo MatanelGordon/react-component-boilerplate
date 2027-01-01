@@ -1,167 +1,152 @@
-# React Component Boilerplate
+<div align="center">
 
-A Boilerplate for building react components using typescript and storybook
+# ⚛️ React Component Boilerplate
 
-Technologies:
+**Build, preview, test, and ship reusable React components.**
 
-- Storybook
-- Typescript
-- Vitest ⚡
-- React
-- SCSS (for Sass look [here](#switching-to-sass))
-- postCSS
-- husky 🐶 + lint-staged
-- eslint + prettier
+A lightweight TypeScript library starter powered by Vite, Histoire, Vitest, and Oxc.
 
-Features:
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Histoire](https://img.shields.io/badge/Histoire-1.0_beta-10B981?style=flat-square)](https://histoire.dev/)
+[![Oxc](https://img.shields.io/badge/Oxc-Lint_%26_Format-0B5CFF?style=flat-square)](https://oxc.rs/)
 
-- Zero storybook-production mismatch
-- Unit Tests (using `vitest`)
-- **Full control** over each configuration
-- CSS Preprocessors support + Autoprefixer support
-- CSS Modules support
+[Quick start](#quick-start) · [Toolchain](#toolchain) · [Commands](#commands) · [Library build](#library-build)
 
-## Usage
+</div>
 
-### Using `degit`
+## Quick start
 
-to get the boilerplate type the following:
+**1. Create your project**
 
 ```bash
-npx degit https://github.com/MatanelGordon/react-component-boilerplate.git <directory name>
+npx degit MatanelGordon/react-component-boilerplate my-components
+cd my-components
+git init
+npm install
 ```
 
-### Using `git`
-
-to get the boilerplate type the following:
+**2. Start developing**
 
 ```bash
-git clone --depth 0 https://github.com/MatanelGordon/react-component-boilerplate.git <directory name>
+npm start
 ```
 
-### Running Storybook
+Open the URL printed in your terminal to explore the example Button in Histoire.
 
-To run storybook, type the following:
+> [!NOTE]
+> Use Node.js 22.13+ (22.x), Node 24.x (recommended), or Node 26+. Histoire's React integration is currently in beta.
 
-```bash
-npm run storybook
+## Toolchain
+
+| Tool                               | What it does                                               |
+| ---------------------------------- | ---------------------------------------------------------- |
+| **Vite**                           | Fast development and optimized ES module library builds    |
+| **Histoire**                       | Interactive component stories, variants, and documentation |
+| **Vitest + React Testing Library** | Component tests with watch mode and an interactive UI      |
+| **Oxlint + Oxfmt**                 | Fast linting and consistent formatting                     |
+| **SCSS + CSS Modules**             | Scoped styles, with PostCSS and Autoprefixer               |
+| **Stylelint**                      | Stylesheet linting                                         |
+| **Husky + lint-staged**            | Automated Git checks and formatting before commits         |
+
+## Component stories
+
+Create a `*.story.tsx` file next to any component using Histoire's React `Story` and `Variant` components.
+
+The included [Button story](src/components/Button/Button.story.tsx) demonstrates two variants and interactive controls for its label, size, mode, and colors. Add an adjacent `*.story.md` file to document your component.
+
+```text
+src/
+├── components/
+│   └── Button/
+│       ├── Button.tsx
+│       ├── Button.module.scss
+│       ├── Button.story.tsx
+│       ├── Button.story.md
+│       ├── utils.ts
+│       └── index.ts
+├── global.d.ts
+├── index.test.tsx
+└── index.ts
 ```
 
-> NOTE: You can also use yarn / pnpm
+## Commands
 
-### Building
+### Development and builds
 
-to build your project, type the following:
+| Command                           | Purpose                                                     |
+| --------------------------------- | ----------------------------------------------------------- |
+| `npm start` / `npm run story:dev` | Open the Histoire component explorer                        |
+| `npm run story:build`             | Build the static component explorer                         |
+| `npm run story:preview`           | Preview the static explorer                                 |
+| `npm run build`                   | Build the library and TypeScript declarations               |
+| `npm run build:watch`             | Rebuild the library and declarations as source files change |
+
+### Testing and code quality
+
+| Command                | Purpose                                  |
+| ---------------------- | ---------------------------------------- |
+| `npm test`             | Run unit tests                           |
+| `npm run test:dev`     | Run tests in watch mode                  |
+| `npm run test:ui`      | Open the Vitest UI                       |
+| `npm run check`        | Type-check source files                  |
+| `npm run lint`         | Check JavaScript, TypeScript, and styles |
+| `npm run lint:fix`     | Apply lint fixes                         |
+| `npm run format`       | Format supported files                   |
+| `npm run format:check` | Check formatting                         |
+
+## Library build
 
 ```bash
 npm run build
 ```
 
-### Running tests
+The output is ready to package and distribute.
 
-There are several different ways to run tests:
+| Build output      | Description                        |
+| ----------------- | ---------------------------------- |
+| `dist/index.js`   | ES module bundle                   |
+| `dist/index.css`  | Component styles                   |
+| `dist/index.d.ts` | TypeScript declaration entry point |
 
-- `npm run test` - will run all tests
-- `npm run test:dev` - will run all tests when a file changes
-- `npm run test:ui` - will open a webview with all the tests and run them on change
+React is kept external as a peer dependency. JSX uses the classic runtime for React 16.14–19 compatibility. Use explicit `.js` extensions for relative imports in library source so the emitted ESM declarations work in Node-based TypeScript consumers.
 
-> NOTE: You can also use yarn / pnpm
+Consumers import the stylesheet alongside the components.
 
-## Monorepo Integration
-
-### Using Turborepo
-
-install the boilerplate inside `packages/`
-
-refer to [Usage](#usage)
-
-### Using Nx Package-based
-
-install the boilerplate inside `packages/`
-
-refer to [Usage](#usage)
-
-## Preprocessors Integration
-
-In order to add more rules - Modify `webpack.config.js` file, from there, it will sync all rules with storybook and allow you to enjoy it both in dev and production.
-
-> Also, there might be cases where you need to change other configurations such as eslint, postcss and stylelint
-
-### Switching to sass
-
-By default, this boilerplate uses `SCSS`. To use `Sass`, do the following:
-
-1. uninstall `postcss-scss` and install `postcss-sass`
-2. change in `postcss.config.js`:
-
-```javascript
-const autoPrefixer = require('autoprefixer');
-module.exports = {
- syntax: 'postcss-sass',
- plugins: [
-  autoPrefixer
- ]
-}
+```tsx
+import { Button } from 'react-component-boilerplate';
+import 'react-component-boilerplate/style.css';
 ```
 
-3. (optional) If stylelint throws errors, be sure to uninstall `stylelint-config-standard-scss`
+## Configuration
 
-### Example: Switching to Less
+The shared Vite configuration powers the component explorer, tests, and library build.
 
-First, uninstall `sass`, `sass-loader`, and `postcss-scss`.
+| File                                           | Configure                       |
+| ---------------------------------------------- | ------------------------------- |
+| [`vite.config.ts`](vite.config.ts)             | Shared Vite and Vitest settings |
+| [`vite.lib.config.ts`](vite.lib.config.ts)     | Library bundling and externals  |
+| [`histoire.config.ts`](histoire.config.ts)     | Component explorer              |
+| [`.oxlintrc.json`](.oxlintrc.json)             | Lint rules                      |
+| [`.oxfmtrc.json`](.oxfmtrc.json)               | Formatting preferences          |
+| [`postcss.config.cjs`](postcss.config.cjs)     | PostCSS plugins                 |
+| [`stylelint.config.cjs`](stylelint.config.cjs) | Stylesheet lint rules           |
 
-```bash
-npm un sass sass-loader postcss-scss
-```
+<details>
+<summary><strong>Switching CSS preprocessors</strong></summary>
 
-then, install `less`, `less-loader` and `postcss-less`
+SCSS and CSS Modules work out of the box.
 
-```bash
-npm i -D less less-loader postcss-less
-```
+- **Indented Sass** — Rename `.scss` files to `.sass` and update their imports and Stylelint configuration.
+- **Less** — Install `less`, rename styles to `.less`, and configure the corresponding Stylelint syntax.
 
-Then, modify css rule in `webpack.config.js` file to be the following:
+</details>
 
-```javascript
-{
- test: /\.less$/,
- use: [
-  'style-loader',
-  {
-   loader: "css-loader",
-   options: {
-    modules: {
-     auto: true
-    }
-   }
-  },
-  {
-   loader: 'postcss-loader',
-   options: {
-    implementation: require('postcss'),
-   },
-  },
-  {
-   loader: "less-loader",
-   options: {
-    implementation: require("less"),
-   },
-  },
- ]
-}
-```
+<details>
+<summary><strong>Monorepo integration</strong></summary>
 
-Then, uninstall `stylelint-config-standard-scss` and install `stylelint-config-recommended-less
-`.
+Place the boilerplate under a workspace package such as `packages/components` in a Turborepo or package-based Nx repository.
 
-```bash
-npm un stylelint-config-standard-scss
-```
-
-to install `stylelint-config-recommended-less`:
-
-```bash
-npm i -D stylelint-config-recommended-less
-```
-
-> Don't forget to change to `stylelint-config-recommended-less` in `stylelint.config.js` file
+</details>

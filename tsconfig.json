@@ -4,14 +4,23 @@
 		"target": "ESNext",
 		"lib": ["ESNext", "dom"],
 		"declaration": true,
-		"jsx": "react-jsx",
+		"jsx": "react",
 		"sourceMap": true,
 		"strict": true,
 		"allowSyntheticDefaultImports": true,
 		"noImplicitAny": true,
 		"skipLibCheck": true,
-		"moduleResolution": "Node"
+		"moduleResolution": "Bundler",
+		"resolveJsonModule": true,
+		"allowImportingTsExtensions": true
 	},
-	"include": ["src"],
+	"include": [
+		"src",
+		"tests/**/*.test.ts",
+		"tests/**/*.test.tsx",
+		"tests/**/*.spec.ts",
+		"tests/**/*.spec.tsx",
+		"*.config.ts"
+	],
 	"exclude": ["node_modules"]
 }

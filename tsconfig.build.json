@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"rootDir": "src",
+		"outDir": "dist",
+		"emitDeclarationOnly": true,
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext"
+	},
+	"exclude": ["src/**/*.test.*", "src/**/*.spec.*", "src/**/*.story.*"],
+	"include": ["src"]
+}
