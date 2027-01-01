@@ -26,7 +26,7 @@
 		"build": "vite build --config vite.lib.config.ts --emptyOutDir && tsc -p tsconfig.build.json",
 		"build:watch": "npm run build && concurrently --kill-others \"vite build --config vite.lib.config.ts --watch\" \"tsc -p tsconfig.build.json --watch\"",
 		"start": "npm run story:dev",
-		"check": "tsc --noEmit",
+		"check": "tsc --noEmit && tsc -p tsconfig.build.json --noEmit --emitDeclarationOnly false",
 		"test": "vitest run",
 		"test:dev": "vitest",
 		"test:ui": "vitest --ui",

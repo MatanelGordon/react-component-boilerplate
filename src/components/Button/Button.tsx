@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import React, { type FC } from 'react';
 import { getVariantClassName } from './utils.js';
 import styles from './Button.module.scss';
 

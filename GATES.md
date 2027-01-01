@@ -1,7 +1,9 @@
 # Gates: modern toolchain
 
 - [x] Vite library build emits JavaScript, styles, and declarations
-      CHECK: npm run build && test -s dist/index.js && test -s dist/index.d.ts && test -s dist/index.css && test -s dist/index.css.d.ts && npm exec -- tsc --module NodeNext --moduleResolution NodeNext --strict --noUncheckedSideEffectImports --noEmit --skipLibCheck tests/package-types.ts
+      CHECK: npm run build && test -s dist/index.js && test -s dist/index.d.ts && test -s dist/index.css && test -s dist/index.css.d.ts && npm exec -- tsc --module NodeNext --moduleResolution NodeNext --strict --noUncheckedSideEffectImports --noEmit tests/package-types.ts
+- [x] Packed library uses a JSX runtime compatible with older React peers
+      CHECK: node --input-type=module -e "import { readFileSync } from 'node:fs'; if (readFileSync('dist/index.js', 'utf8').includes('react/jsx-runtime')) process.exit(1); const { Button } = await import('./dist/index.js'); if (typeof Button !== 'function') process.exit(1)"
 - [x] Vitest discovers and passes component tests inside and outside src
       CHECK: npm exec -- vitest list --filesOnly | rg "tests/Button.test.tsx" && npm test
 - [x] TypeScript and lint rules pass

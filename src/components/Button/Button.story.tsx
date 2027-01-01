@@ -1,3 +1,4 @@
+import React from 'react';
 import { HstColorSelect, HstRadio, HstText, Story, Variant } from '@histoire/plugin-react';
 import { Button, type ButtonProps } from './Button';
 

@@ -3,7 +3,9 @@
 	"compilerOptions": {
 		"rootDir": "src",
 		"outDir": "dist",
-		"emitDeclarationOnly": true
+		"emitDeclarationOnly": true,
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext"
 	},
 	"exclude": ["src/**/*.test.*", "src/**/*.spec.*", "src/**/*.story.*"],
 	"include": ["src"]

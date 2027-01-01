@@ -24,6 +24,7 @@ A lightweight TypeScript library starter powered by Vite, Histoire, Vitest, and 
 ```bash
 npx degit MatanelGordon/react-component-boilerplate my-components
 cd my-components
+git init
 npm install
 ```
 
@@ -110,7 +111,9 @@ The output is ready to package and distribute.
 | `dist/index.css`  | Component styles                   |
 | `dist/index.d.ts` | TypeScript declaration entry point |
 
-React is kept external as a peer dependency. Consumers import the stylesheet alongside the components.
+React is kept external as a peer dependency. JSX uses the classic runtime for React 16.14–19 compatibility. Use explicit `.js` extensions for relative imports in library source so the emitted ESM declarations work in Node-based TypeScript consumers.
+
+Consumers import the stylesheet alongside the components.
 
 ```tsx
 import { Button } from 'react-component-boilerplate';
