@@ -36,7 +36,7 @@ npm start
 Open the URL printed in your terminal to explore the example Button in Histoire.
 
 > [!NOTE]
-> Use Node.js 22.12+ or Node 24+ (recommended). Histoire's React integration is currently in beta.
+> Use Node.js 22.13+ (22.x), Node 24.x (recommended), or Node 26+. Histoire's React integration is currently in beta.
 
 ## Toolchain
 

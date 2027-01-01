@@ -5,8 +5,8 @@ const initialState = (size: ButtonProps['size']): ButtonProps => ({
 	size,
 	label: 'Button',
 	mode: 'dark',
-	background: '#313131',
-	color: '#efefef',
+	background: '',
+	color: '',
 });
 
 // Histoire uses a reactive state object shared between controls and the preview.

@@ -14,6 +14,18 @@ const externalDependencies = Object.keys({
 export default mergeConfig(
 	sharedConfig,
 	defineConfig({
+		plugins: [
+			{
+				name: 'stylesheet-declaration',
+				generateBundle() {
+					this.emitFile({
+						type: 'asset',
+						fileName: 'index.css.d.ts',
+						source: 'export {};\n',
+					});
+				},
+			},
+		],
 		build: {
 			target: 'es2020',
 			emptyOutDir: false,

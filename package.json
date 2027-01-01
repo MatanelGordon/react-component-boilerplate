@@ -17,7 +17,10 @@
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
 		},
-		"./style.css": "./dist/index.css"
+		"./style.css": {
+			"types": "./dist/index.css.d.ts",
+			"default": "./dist/index.css"
+		}
 	},
 	"scripts": {
 		"build": "vite build --config vite.lib.config.ts --emptyOutDir && tsc -p tsconfig.build.json",
@@ -71,6 +74,6 @@
 		"defaults and supports es6-module"
 	],
 	"engines": {
-		"node": "^22.12.0 || >=24.0.0"
+		"node": "^22.13.0 || ^24.0.0 || >=26.0.0"
 	}
 }

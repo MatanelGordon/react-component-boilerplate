@@ -16,9 +16,31 @@
 		"typescript/ban-ts-comment": "error",
 		"typescript/no-namespace": "error",
 		"typescript/no-unused-vars": "warn",
-		"no-implicit-coercion": "off"
+		"no-implicit-coercion": "off",
+		"no-empty": "error",
+		"no-prototype-builtins": "error",
+		"no-fallthrough": "error",
+		"no-case-declarations": "error",
+		"no-regex-spaces": "error"
 	},
 	"overrides": [
+		{
+			"files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
+			"rules": {
+				"typescript/adjacent-overload-signatures": "error",
+				"typescript/ban-types": "error",
+				"no-array-constructor": "error",
+				"no-empty-function": "error",
+				"typescript/no-empty-interface": "error",
+				"typescript/no-inferrable-types": "error",
+				"typescript/no-unnecessary-type-constraint": "error",
+				"typescript/no-var-requires": "error",
+				"no-var": "error",
+				"prefer-const": "error",
+				"prefer-rest-params": "error",
+				"eslint/prefer-spread": "error"
+			}
+		},
 		{
 			"files": ["**/*.story.tsx"],
 			"rules": {
