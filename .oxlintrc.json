@@ -1,0 +1,36 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "react", "import"],
+	"categories": {
+		"correctness": "error"
+	},
+	"env": {
+		"browser": true,
+		"es2022": true
+	},
+	"rules": {
+		"react/rules-of-hooks": "error",
+		"react/exhaustive-deps": "warn",
+		"typescript/no-explicit-any": "warn",
+		"typescript/no-non-null-assertion": "warn",
+		"typescript/ban-ts-comment": "error",
+		"typescript/no-namespace": "error",
+		"typescript/no-unused-vars": "warn",
+		"no-implicit-coercion": "off"
+	},
+	"overrides": [
+		{
+			"files": ["**/*.story.tsx"],
+			"rules": {
+				"react/immutability": "off"
+			}
+		},
+		{
+			"files": ["*.config.ts", "*.config.cjs"],
+			"env": {
+				"node": true
+			}
+		}
+	],
+	"ignorePatterns": ["dist/", ".histoire/"]
+}

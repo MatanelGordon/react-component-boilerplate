@@ -1,0 +1,11 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"semi": true,
+	"bracketSpacing": true,
+	"arrowParens": "always",
+	"singleQuote": true,
+	"useTabs": true,
+	"tabWidth": 4,
+	"printWidth": 100,
+	"ignorePatterns": ["dist", ".histoire", "GATES.md", "package-lock.json"]
+}
